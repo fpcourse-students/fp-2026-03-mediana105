@@ -107,11 +107,11 @@ inhabit Int (2): zero, one
 task 2.1 (наиболее общий тип: сложнее)
 
 t2_1a := \f g x y. f g (g x) (g y)
-type t2_1a = ...
+type t2_1a = ((d -> b) -> b -> b -> a) -> (d -> b) -> d -> d -> a
 
 -- Константа внутри терма ограничивает часть букв, остальные остаются свободными.
 t2_1b := \f g x. g (f x) (x + 1)
-type t2_1b = ...
+type t2_1b = (Int -> a) -> (a -> Int -> c) -> Int -> c
 
 
 task 2.2 (типизация по Чёрчу: комбинаторы)
@@ -119,22 +119,27 @@ task 2.2 (типизация по Чёрчу: комбинаторы)
 -- получился его наиболее общий тип. Пример: I по Чёрчу — \x:a. x.
 -- Формат: `church K = \x:… y:…. x`.
 
-church K = ...
+church K = \x: a y: b. x
 
-church B = ...
+church B = \f: (b -> c) g: (a -> b) x: a. f (g x)
 
 
 task 2.3 (население: два и бесконечно много)
 -- family T: F — терм F, который на числах Чёрча ⌜0⌝, ⌜1⌝, … даёт попарно различных
 -- обитателей T: так показывают, что обитателей бесконечно много.
 
-inhabit a -> a -> a -> a (3): ...
+first := \x y t. x
+second := \x y t. y
+third := \x y t. t
 
-inhabit a -> b -> (a -> b -> c) -> c: ...
+inhabit a -> a -> a -> a (3): first, second, third
 
-family (a -> a) -> a -> a: ...
+f := \x y f. f x y
+inhabit a -> b -> (a -> b -> c) -> c: f
 
-inhabit (a -> b -> b) -> b -> b: ...
+family (a -> a) -> a -> a: I
+
+inhabit (a -> b -> b) -> b -> b: K'
 
 
 -- Без автопроверки: на бумаге постройте дерево вывода для
